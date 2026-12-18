@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hikaya_stories",
+      "front_man": "hikaya_host",
+      "aliases": [
+        "hikaya_stories",
+        "hikaya_host"
+      ],
+      "url": "hikaya_stories"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

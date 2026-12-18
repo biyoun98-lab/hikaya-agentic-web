@@ -1,0 +1,12 @@
+{
+  "name": "hikaya-agentic-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The open agentic website of حكاية ورواية: a public agent manifest, a browser agent network, and a shield that screens inbound text before it reaches the stories.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node ./serve.mjs"
+  }
+}
