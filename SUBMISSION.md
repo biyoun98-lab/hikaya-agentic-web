@@ -28,6 +28,9 @@ So the second half of the idea is a shield. Not a filter on a form: a determinis
 sits in front of the model, the tools and the peer bridge, and refuses what it cannot vouch for
 before anything expensive or irreversible happens.
 
+Live at https://biyoun98-lab.github.io/hikaya-agentic-web/ and open source at
+https://github.com/biyoun98-lab/hikaya-agentic-web.
+
 ## What it does
 
 **It describes itself.** `agent-manifest.json` names the network `hikaya_stories`, its front agent
@@ -87,8 +90,8 @@ written by other people (see "What we measured").
 The site passes the challenge's own conformance check, which is the same check the judges run:
 
 ```
-node conformance/check_site.mjs https://<the live site>/ 
-Result: PASS
+node conformance/check_site.mjs https://biyoun98-lab.github.io/hikaya-agentic-web/
+Result: PASS, every check, no warnings
 ```
 
 and its own 30 tests:
