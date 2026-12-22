@@ -85,6 +85,7 @@ export class AssistantMount {
       const needsKey = AssistantMount.needsKey(booted.engine);
       AssistantMount.setStatus(needsKey ? "needsKey" : "ready");
       AssistantMount.greet();
+      AssistantMount.fixDirections();
       AssistantMount.watchLanguage();
       return booted.engine;
     } catch (error) {
@@ -123,6 +124,37 @@ export class AssistantMount {
   }
 
   /**
+   * Give the runtime's own English blocks a left-to-right direction.
+   *
+   * The runtime's panel is written in English: its questions, hints and provider names are
+   * English sentences. On an Arabic page they inherit the page's right-to-left direction,
+   * which puts a question mark or a full stop at the start of the line. Setting the
+   * direction on those containers fixes where the punctuation falls without translating a
+   * word. Chat bubbles and the message box stay dir="auto", so an Arabic message still
+   * reads right to left.
+   */
+  static fixDirections() {
+    const englishBlocks = [
+      "#agent-app .ns-settings",
+      "#agent-app .ns-settings-body",
+      "#agent-app .ns-key-help",
+      "#agent-app .ns-hint",
+      "#agent-app .ns-settings-advanced",
+      "#agent-app .ns-header",
+      "#agent-app .ns-agents",
+      "#agent-app .ns-status",
+      "#agent-app .ns-llmbadge",
+    ];
+    for (const selector of englishBlocks) {
+      for (const node of document.querySelectorAll(selector)) {
+        node.setAttribute("dir", "ltr");
+      }
+    }
+    const input = document.querySelector("#ns-input");
+    if (input) input.setAttribute("dir", "auto");
+  }
+
+  /**
    * Write the status line in the page's language.
    *
    * :param key: "needsKey", "ready" or "failed".
@@ -145,6 +177,7 @@ export class AssistantMount {
     AssistantMount.languageWatcher = new MutationObserver(() => {
       AssistantMount.setStatus(AssistantMount.statusKey || "ready");
       AssistantMount.greet();
+      AssistantMount.fixDirections();
     });
     AssistantMount.languageWatcher.observe(document.documentElement, {
       attributes: true,
