@@ -397,3 +397,15 @@ html[data-lang="ar"] .row { grid-template-columns: 190px 1fr auto auto; }
 
 /* On the Arabic page the agent row reads right to left, so its dot leads from the right. */
 [data-lang="ar"] #agent-app .ns-anode{direction:rtl}
+
+
+/* File paths, tool names and licence ids are Latin: read them left to right and keep them
+   copyable, even on the Arabic page. */
+.agent-facts--ltr dd, .agent-facts--ltr dd a, .agent-facts--ltr dd code, .agent-facts--ltr dt span{
+  direction:ltr; unicode-bidi:isolate;
+}
+.agent-facts--ltr dd{text-align:left}
+
+/* On a narrow screen the "or" between the two connect buttons would wrap alone to the end
+   of a line; hide the separator instead of leaving it hanging. */
+@media (max-width:560px){ #agent-app .ns-start-actions .ns-or{display:none} }
