@@ -22,6 +22,37 @@ export class AssistantMount {
   static GREETING = "This is the story house. Ask me for a story by mood, length or subject, or what is published and what comes next. Every message you send is screened first, and I will tell you if the shield refused it.";
 
   /**
+   * The same first message in Arabic. The page is bilingual, so the chat answers in the
+   * language the page is in rather than leaving an English sentence inside an Arabic page.
+   */
+  static GREETING_AR = "هذا بيت الحكايات. اطلب حكاية بمزاج أو مدة أو موضوع، أو اسأل عما نُشر وما هو قادم. كل رسالة ترسلها تُفحص أولا، وسأخبرك إن رفضها الدرع.";
+
+  /**
+   * The status line and the fallback message, in the page's language.
+   */
+  static TEXT = {
+    needsKey: {
+      en: "Assistant needs your AI provider key. Add it in AI model settings below.",
+      ar: "المساعد يحتاج مفتاح مزوّد النموذج. أضفه في إعدادات النموذج أدناه.",
+    },
+    ready: { en: "Assistant connected to this page.", ar: "المساعد متصل بهذه الصفحة." },
+    failed: {
+      en: "The assistant could not load. You can still use the page directly.",
+      ar: "لم يُحمّل المساعد. يمكنك استعمال الصفحة مباشرة.",
+    },
+  };
+
+  /**
+   * The language the page is showing now.
+   *
+   * :return: "ar" or "en".
+   */
+  static lang() {
+    const attr = document.documentElement.dataset.lang || document.documentElement.lang || "en";
+    return attr === "ar" ? "ar" : "en";
+  }
+
+  /**
    * The confirmation dialog's words for each irreversible action. Name each button after
    * what it does, so that "Cancel" never has two meanings. With no irreversible action,
    * leave this empty.
@@ -52,16 +83,13 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
-      status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
-      if (!needsKey) {
-        AssistantMount.greet();
-      }
+      AssistantMount.setStatus(needsKey ? "needsKey" : "ready");
+      AssistantMount.greet();
+      AssistantMount.watchLanguage();
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      AssistantMount.setStatus("failed");
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -86,9 +114,42 @@ export class AssistantMount {
    */
   static greet() {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
-    if (first) {
-      first.textContent = AssistantMount.GREETING;
-    }
+    if (!first) return;
+    const arabic = AssistantMount.lang() === "ar";
+    first.textContent = arabic ? AssistantMount.GREETING_AR : AssistantMount.GREETING;
+    // The greeting is one language; dir="auto" makes the browser read it in that
+    // language instead of inheriting the page's direction.
+    first.setAttribute("dir", "auto");
+  }
+
+  /**
+   * Write the status line in the page's language.
+   *
+   * :param key: "needsKey", "ready" or "failed".
+   */
+  static setStatus(key) {
+    AssistantMount.statusKey = key;
+    const status = document.querySelector("#assistant-status");
+    if (!status) return;
+    const line = AssistantMount.TEXT[key];
+    status.textContent = line[AssistantMount.lang()] || line.en;
+    status.setAttribute("dir", "auto");
+  }
+
+  /**
+   * Rewrite the status line and the greeting when the visitor switches language, so an
+   * Arabic page never keeps an English sentence in the chat.
+   */
+  static watchLanguage() {
+    if (AssistantMount.languageWatcher) return;
+    AssistantMount.languageWatcher = new MutationObserver(() => {
+      AssistantMount.setStatus(AssistantMount.statusKey || "ready");
+      AssistantMount.greet();
+    });
+    AssistantMount.languageWatcher.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-lang", "lang"],
+    });
   }
 
   /**
