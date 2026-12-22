@@ -387,3 +387,13 @@ html[data-lang="ar"] .row { grid-template-columns: 190px 1fr auto auto; }
   margin-bottom: 14px;
   font-size: 0.9rem;
 }
+
+
+/* The runtime's header sits on the chat card: give its title room, a readable colour, and
+   keep the accent line below the text instead of through it. */
+#agent-app .ns-header{padding-bottom:12px;align-items:center}
+#agent-app .ns-title{color:var(--paper,#f3ecdd);line-height:1.35;direction:rtl;unicode-bidi:isolate}
+#agent-app .ns-llmbadge{margin-inline-start:auto}
+
+/* On the Arabic page the agent row reads right to left, so its dot leads from the right. */
+[data-lang="ar"] #agent-app .ns-anode{direction:rtl}

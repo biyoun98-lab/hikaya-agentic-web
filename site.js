@@ -141,8 +141,10 @@ export class AssistantMount {
       "#agent-app .ns-hint",
       "#agent-app .ns-settings-advanced",
       "#agent-app .ns-header",
-      "#agent-app .ns-agents",
-      "#agent-app .ns-status",
+      "#agent-app .ns-agents h3",
+      "#agent-app .ns-anode .ns-arole",
+      "#agent-app .ns-anode .ns-aaddr",
+      "#agent-app #ns-status-text",
       "#agent-app .ns-llmbadge",
     ];
     for (const selector of englishBlocks) {
@@ -152,6 +154,15 @@ export class AssistantMount {
     }
     const input = document.querySelector("#ns-input");
     if (input) input.setAttribute("dir", "auto");
+    for (const node of document.querySelectorAll("#agent-app .ns-aname")) {
+      node.setAttribute("dir", "auto");
+    }
+    // On the Arabic page the agent row reads right to left, so its dot leads from the right.
+    const arabic = AssistantMount.lang() === "ar";
+    for (const node of document.querySelectorAll("#agent-app .ns-anode")) {
+      if (arabic) node.setAttribute("dir", "rtl");
+      else node.removeAttribute("dir");
+    }
   }
 
   /**
