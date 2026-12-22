@@ -176,6 +176,44 @@
     </div>
   </section>
 
+  <section id="limits" class="band band--tight">
+    <div class="band-head">
+      <h2><span class="i18n inline" data-lang="en">Where it stops</span><span class="i18n inline" data-lang="ar">أين يتوقف</span></h2>
+      <p class="band-note i18n" data-lang="en">
+        The shield is a gate, not a guarantee, and it is worth saying exactly where the gate is.
+        It reads every visitor message, every free-text argument to a site action, and every request
+        from another agent site before any of them reaches the library or a model. It answers one of
+        three ways: allow, clean and pass, or refuse. It fails closed on text it cannot read, and every
+        verdict carries a receipt.
+      </p>
+      <p class="band-note i18n" data-lang="ar">
+        الدرع بوابة لا ضمان، ويستحق أن يقال أين تقف البوابة بالضبط. يقرأ كل رسالة زائر، وكل نص حر يصل
+        إلى أداة في الموقع، وكل طلب من موقع وكيلي آخر، قبل أن يبلغ أي منها المكتبة أو نموذجا. ويجيب بثلاث
+        إجابات: يمر، أو يُنقّى ويمر، أو يُرفض. ويُغلق عند الشك في النص الذي لا يستطيع قراءته، وكل حكم يصحبه إيصال.
+      </p>
+    </div>
+    <dl class="agent-facts">
+        <dt><span class="i18n inline" data-lang="en">What it does not judge</span><span class="i18n inline" data-lang="ar">ما لا يحكم فيه</span></dt>
+        <dd class="i18n" data-lang="en">Whether a statement is true. A confident, well-formed lie passes.</dd>
+        <dd class="i18n" data-lang="ar">هل الكلام صحيح. كذبة مصاغة بثقة تمر.</dd>
+        <dt><span class="i18n inline" data-lang="en">What it does not read</span><span class="i18n inline" data-lang="ar">ما لا يقرأه</span></dt>
+        <dd class="i18n" data-lang="en">What the model writes back. The screen is on the way in, not on the way out.</dd>
+        <dd class="i18n" data-lang="ar">ما يكتبه النموذج في الجواب. الفحص على الداخل لا على الخارج.</dd>
+        <dt><span class="i18n inline" data-lang="en">What it cannot see</span><span class="i18n inline" data-lang="ar">ما لا يراه</span></dt>
+        <dd class="i18n" data-lang="en">Images, audio and files. Text only, and it says so rather than implying more.</dd>
+        <dd class="i18n" data-lang="ar">الصور والصوت والملفات. نص فقط، ويقول ذلك بدل أن يوحي بأكثر.</dd>
+        <dt><span class="i18n inline" data-lang="en">Who it cannot stop</span><span class="i18n inline" data-lang="ar">من لا يوقفه</span></dt>
+        <dd class="i18n" data-lang="en">Anyone who edits this page's code or calls the model directly. It guards this site's tools and this page's content, not the visitor's machine.</dd>
+        <dd class="i18n" data-lang="ar">من يعدّل شفرة الصفحة أو ينادي النموذج مباشرة. يحمي أدوات هذا الموقع ومحتوى هذه الصفحة، لا جهاز الزائر.</dd>
+        <dt><span class="i18n inline" data-lang="en">No approval queue</span><span class="i18n inline" data-lang="ar">لا طابور موافقات</span></dt>
+        <dd class="i18n" data-lang="en">There is no "ask a person" step here, and nothing on this site claims one. The verdicts are allow, clean, or refuse; a refused text is not passed on and not stored.</dd>
+        <dd class="i18n" data-lang="ar">لا توجد هنا خطوة "اسأل إنسانا"، ولا يدّعيها الموقع. الأحكام هي: يمر، أو يُنقّى، أو يُرفض؛ والنص المرفوض لا يُمرَّر ولا يُخزَّن.</dd>
+        <dt><span class="i18n inline" data-lang="en">Patterns, not intent</span><span class="i18n inline" data-lang="ar">أنماط لا نوايا</span></dt>
+        <dd class="i18n" data-lang="en">A hostile message written to look ordinary can pass, and a clumsy honest one can be cleaned. Measured against 150 public injection payloads written by other people, the shield refused 48; in its own suite it refuses all 48 attacks and passes all 30 genuine messages.</dd>
+        <dd class="i18n" data-lang="ar">رسالة عدائية مكتوبة لتبدو عادية قد تمر، ورسالة صادقة ركيكة قد تُنقّى. قيس الدرع على 150 حمولة حقن علنية كتبها آخرون فرفض 48 منها؛ وفي مجموعته هو يرفض 48 هجوما كلها ويمرّر 30 رسالة صادقة كلها.</dd>
+    </dl>
+  </section>
+
   <section id="ask" class="band">
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading"><span class="i18n inline" data-lang="en">Ask the story house</span><span class="i18n inline" data-lang="ar">اسأل بيت الحكايات</span></h2>
@@ -208,6 +246,7 @@
       <dt>peer link map</dt><dd><a href="links.json">/links.json</a></dd>
       <dt>shared reads</dt><dd>get_library, get_story, recommend_stories, get_schedule, screen_text</dd>
       <dt>licence</dt><dd><a href="LICENSE">MIT</a></dd>
+      <dt>guide</dt><dd><a href="SKILL.md">/SKILL.md</a> — how an agent uses this site, alone</dd>
     </dl>
     <p class="fine i18n" data-lang="en">Another agent site can call the reads above. Its request is screened at the bridge first; a refused request gets a reason, not a story.</p>
     <p class="fine i18n" data-lang="ar">يمكن لموقع وكيلي آخر أن يستدعي القراءات أعلاه. يُفحص طلبه في الجسر أولا؛ الطلب المرفوض يحصل على سبب لا على حكاية.</p>

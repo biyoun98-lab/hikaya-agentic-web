@@ -1,103 +1,79 @@
 1
-00:00:00,400 --> 00:00:04,000
-This is حكاية ورواية, a story channel.
+00:00:00,000 --> 00:00:06,100
+This is حكاية ورواية, a story channel. Every episode is
+described in one public file any agent can read.
 
 2
-00:00:04,200 --> 00:00:08,400
-Every episode you see is described in one public file
-that any agent can read.
+00:00:06,700 --> 00:00:08,000
+Arabic and English.
 
 3
-00:00:08,600 --> 00:00:12,200
-Arabic and English, five series, thirteen episodes so far.
+00:00:08,500 --> 00:00:13,800
+Five series, thirteen episodes so far.
+The site describes itself: a manifest, a network, a map and links.
 
 4
-00:00:12,600 --> 00:00:16,800
-The site describes itself: a manifest, a resolved network,
-and a link map.
+00:00:14,500 --> 00:00:17,900
+Two agents: a host that knows the library,
+and a guard that judges text.
 
 5
-00:00:17,000 --> 00:00:21,400
-Two agents: a host that knows the library,
-and a warden that judges text.
-
-6
-00:00:26,000 --> 00:00:30,400
+00:00:18,400 --> 00:00:21,100
 The network runs here, in my browser, on my own key.
 
-7
-00:00:30,600 --> 00:00:35,400
-I want something short about the sea for tonight.
-
-8
-00:00:35,600 --> 00:00:40,000
+6
+00:00:22,200 --> 00:00:26,900
+I want something short about the sea tonight.
 It reads the real library, and it can change the page.
 
-9
-00:00:40,200 --> 00:00:44,000
+7
+00:00:27,300 --> 00:00:31,100
 Add the first one to my list.
 
-10
-00:00:44,200 --> 00:00:47,800
+8
+00:00:31,500 --> 00:00:32,900
 Nothing runs on a server of mine.
 
-11
-00:00:48,400 --> 00:00:52,800
+9
+00:00:33,300 --> 00:00:36,700
 This is the part that matters.
-
-12
-00:00:53,000 --> 00:00:57,600
 An agentic site invites strangers to talk to it.
 
+10
+00:00:37,300 --> 00:00:42,900
+Before any message reaches a model, a tool or another site,
+this shield reads it first.
+
+11
+00:00:44,000 --> 00:00:48,700
+No model is here, so nothing in the text can argue with it.
+
+12
+00:00:49,500 --> 00:00:52,000
+It worked: severity nine, eight and seven.
+
 13
-00:00:57,800 --> 00:01:02,600
-Before any message reaches a model, a tool,
-or another site, this screen reads it.
+00:00:52,700 --> 00:00:53,900
+Every verdict carries a receipt.
 
 14
-00:01:02,800 --> 00:01:07,400
-No model is involved, so nothing in the text
-can argue with it.
-
-15
-00:01:07,600 --> 00:01:13,600
-Three rules fired, severity nine, eight and seven,
-and every verdict carries a receipt.
-
-16
-00:01:14,200 --> 00:01:18,400
+00:00:54,700 --> 00:00:58,300
 A real question passes.
 
-17
-00:01:18,600 --> 00:01:24,600
-The whole suite runs here in the browser:
-forty-eight attacks refused, thirty genuine messages untouched.
+15
+00:00:58,800 --> 00:01:02,600
+Forty-eight attacks refused, and thirty honest messages untouched.
 
-18
-00:01:24,800 --> 00:01:29,800
-The same cases run in the repository's tests.
-
-19
-00:01:30,200 --> 00:01:34,600
-And in the chat itself, the message never leaves the page.
-
-20
-00:01:34,800 --> 00:01:39,400
-It is refused before the model sees it,
+16
+00:01:03,200 --> 00:01:07,000
+And in the chat itself, the message never leaves the page,
 and the visitor is told why.
 
-21
-00:01:40,000 --> 00:01:44,800
-The stories are public domain.
+17
+00:01:07,900 --> 00:01:13,400
+The stories are public domain, the code is open,
+and the shield is a file any other agentic site can call.
 
-22
-00:01:45,000 --> 00:01:49,400
-The code is open, MIT.
-
-23
-00:01:49,600 --> 00:01:54,600
-And the shield is a file any other agentic site can call.
-
-24
-00:01:54,800 --> 00:01:59,400
+18
+00:01:13,900 --> 00:01:18,600
 حكاية ورواية. The story house that agents can read.
